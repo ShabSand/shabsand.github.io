@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6e7d3" />
+    <title>Charm Rush: a cozy keychain sorting puzzle, in your browser</title>
+    <meta name="description" content="Take charms off the rack in the right order and build keychains before the four-slot tray fills up. Six levels in your browser, no account, no timer. The full game is a free iPhone app." />
+    <meta name="apple-itunes-app" content="app-id=6841687109" />
+    <link rel="canonical" href="https://shabsand.github.io/charmrush/play/" />
+    <meta property="og:type" content="website" /><meta property="og:title" content="Charm Rush: a cozy keychain sorting puzzle" />
+    <meta property="og:description" content="Take charms off the rack in the right order and build keychains before the tray fills up. Six levels in your browser." />
+    <meta property="og:url" content="https://shabsand.github.io/charmrush/play/" /><meta property="og:image" content="https://shabsand.github.io/charmrush/play/art/icon-512.png" />
+    <link rel="icon" href="./art/icon-192.png" />
+    <link rel="apple-touch-icon" href="./art/icon-192.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #f6e7d3; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #f6e7d3; z-index: 50; transition: opacity 0.35s ease; }
+      #boot .ring { width: 54px; height: 54px; border-radius: 50%; border: 5px solid #e9c98f; border-top-color: #d9892b; animation: bootspin 0.9s linear infinite; }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+      /* a phone-shaped stage on wide screens */
+      @media (min-width: 620px) { body { display: grid; place-items: center; background: #5a2140; } #app { position: relative; width: min(100vw, calc(100vh * 0.5625)); height: 100vh; overflow: hidden; box-shadow: 0 0 60px #0006; } }
+      /* the store link sits beside the stage on wide screens; on a phone the board needs every pixel (iOS shows its own app banner) */
+      #demo-bar { display: none; }
+      @media (min-width: 900px) { #demo-bar { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: fixed; left: 28px; top: 28px; z-index: 40; max-width: 220px; font: 700 15px system-ui, sans-serif; color: #5a2140; } }
+      #demo-bar a { color: #fff; background: #5a2140; border-radius: 999px; padding: 8px 16px; text-decoration: none; }
+      #demo-end { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #3b142bd9; font: 700 18px system-ui, sans-serif; color: #fff; text-align: center; }
+      #demo-end div { max-width: 300px; padding: 24px; }
+      #demo-end img { width: 112px; border-radius: 26px; }
+      #demo-end a { display: inline-block; margin-top: 14px; color: #5a2140; background: #ffd9e4; border-radius: 999px; padding: 12px 22px; text-decoration: none; }
+      #demo-end button { display: block; margin: 14px auto 0; background: none; border: 0; color: #f3c9d8; font: 600 14px system-ui; text-decoration: underline; cursor: pointer; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DsU6iw1O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BO51WaiW.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+      <div id="ui"></div>
+    </div>
+    <div id="boot"><div class="ring" aria-label="Loading"></div></div>
+    <noscript>Charm Rush needs JavaScript.</noscript>
+  </body>
+</html>

@@ -1,0 +1,1211 @@
+{
+ "unclip_1": {
+  "file": "unclip_1.mp3",
+  "durationMs": 125,
+  "peakDb": -7.4,
+  "lufs": -29.5,
+  "category": "unclip",
+  "sourceIds": [
+   "822397"
+  ],
+  "truePeakDb": -7.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "unclip_2": {
+  "file": "unclip_2.mp3",
+  "durationMs": 101,
+  "peakDb": -5.1,
+  "lufs": -29.5,
+  "category": "unclip",
+  "sourceIds": [
+   "778444"
+  ],
+  "truePeakDb": -5.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "unclip_3": {
+  "file": "unclip_3.mp3",
+  "durationMs": 93,
+  "peakDb": -7.9,
+  "lufs": -29.4,
+  "category": "unclip",
+  "sourceIds": [
+   "565732"
+  ],
+  "truePeakDb": -7.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "unclip_4": {
+  "file": "unclip_4.mp3",
+  "durationMs": 85,
+  "peakDb": -4.7,
+  "lufs": -32.8,
+  "category": "unclip",
+  "sourceIds": [
+   "238290"
+  ],
+  "truePeakDb": -4.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "clip_1": {
+  "file": "clip_1.mp3",
+  "durationMs": 61,
+  "peakDb": -5.4,
+  "lufs": -32.7,
+  "category": "clip",
+  "sourceIds": [
+   "822397"
+  ],
+  "truePeakDb": -4.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "clip_2": {
+  "file": "clip_2.mp3",
+  "durationMs": 172,
+  "peakDb": -6.2,
+  "lufs": -32.7,
+  "category": "clip",
+  "sourceIds": [
+   "439639"
+  ],
+  "truePeakDb": -6.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "clip_3": {
+  "file": "clip_3.mp3",
+  "durationMs": 203,
+  "peakDb": -8.8,
+  "lufs": -32.6,
+  "category": "clip",
+  "sourceIds": [
+   "151778"
+  ],
+  "truePeakDb": -8.7,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "clip_4": {
+  "file": "clip_4.mp3",
+  "durationMs": 94,
+  "peakDb": -5.9,
+  "lufs": -32.7,
+  "category": "clip",
+  "sourceIds": [
+   "457461"
+  ],
+  "truePeakDb": -5.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "clip_5": {
+  "file": "clip_5.mp3",
+  "durationMs": 254,
+  "peakDb": -11.8,
+  "lufs": -32.6,
+  "category": "clip",
+  "sourceIds": [
+   "448393"
+  ],
+  "truePeakDb": -11.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_resin_1": {
+  "file": "mat_resin_1.mp3",
+  "durationMs": 62,
+  "peakDb": -6.0,
+  "lufs": -35.5,
+  "category": "mat_resin",
+  "sourceIds": [
+   "670000"
+  ],
+  "truePeakDb": -5.7,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_resin_2": {
+  "file": "mat_resin_2.mp3",
+  "durationMs": 68,
+  "peakDb": -6.2,
+  "lufs": -35.8,
+  "category": "mat_resin",
+  "sourceIds": [
+   "63532"
+  ],
+  "truePeakDb": -6.2,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_resin_3": {
+  "file": "mat_resin_3.mp3",
+  "durationMs": 56,
+  "peakDb": -11.7,
+  "lufs": -35.6,
+  "category": "mat_resin",
+  "sourceIds": [
+   "707823"
+  ],
+  "truePeakDb": -11.2,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_metal_1": {
+  "file": "mat_metal_1.mp3",
+  "durationMs": 112,
+  "peakDb": -5.9,
+  "lufs": -29.6,
+  "category": "mat_metal",
+  "sourceIds": [
+   "431156"
+  ],
+  "truePeakDb": -5.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_metal_2": {
+  "file": "mat_metal_2.mp3",
+  "durationMs": 191,
+  "peakDb": -6.1,
+  "lufs": -29.6,
+  "category": "mat_metal",
+  "sourceIds": [
+   "788053"
+  ],
+  "truePeakDb": -6.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_metal_3": {
+  "file": "mat_metal_3.mp3",
+  "durationMs": 200,
+  "peakDb": -11.8,
+  "lufs": -28.2,
+  "category": "mat_metal",
+  "sourceIds": [
+   "266947"
+  ],
+  "truePeakDb": -11.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_glass_1": {
+  "file": "mat_glass_1.mp3",
+  "durationMs": 114,
+  "peakDb": -6.0,
+  "lufs": -25.9,
+  "category": "mat_glass",
+  "sourceIds": [
+   "262958"
+  ],
+  "truePeakDb": -6.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_glass_2": {
+  "file": "mat_glass_2.mp3",
+  "durationMs": 146,
+  "peakDb": -5.6,
+  "lufs": -25.9,
+  "category": "mat_glass",
+  "sourceIds": [
+   "668384"
+  ],
+  "truePeakDb": -5.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_glass_3": {
+  "file": "mat_glass_3.mp3",
+  "durationMs": 200,
+  "peakDb": -12.0,
+  "lufs": -23.9,
+  "category": "mat_glass",
+  "sourceIds": [
+   "789987"
+  ],
+  "truePeakDb": -12.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_ceramic_1": {
+  "file": "mat_ceramic_1.mp3",
+  "durationMs": 191,
+  "peakDb": -10.7,
+  "lufs": -26.1,
+  "category": "mat_ceramic",
+  "sourceIds": [
+   "706536"
+  ],
+  "truePeakDb": -10.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_ceramic_2": {
+  "file": "mat_ceramic_2.mp3",
+  "durationMs": 173,
+  "peakDb": -5.5,
+  "lufs": -26.1,
+  "category": "mat_ceramic",
+  "sourceIds": [
+   "214193"
+  ],
+  "truePeakDb": -5.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_ceramic_3": {
+  "file": "mat_ceramic_3.mp3",
+  "durationMs": 141,
+  "peakDb": -6.0,
+  "lufs": -26.1,
+  "category": "mat_ceramic",
+  "sourceIds": [
+   "536780"
+  ],
+  "truePeakDb": -4.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_soft_1": {
+  "file": "mat_soft_1.mp3",
+  "durationMs": 190,
+  "peakDb": -10.2,
+  "lufs": -35.3,
+  "category": "mat_soft",
+  "sourceIds": [
+   "530615"
+  ],
+  "truePeakDb": -9.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_soft_2": {
+  "file": "mat_soft_2.mp3",
+  "durationMs": 200,
+  "peakDb": -12.2,
+  "lufs": -35.1,
+  "category": "mat_soft",
+  "sourceIds": [
+   "536765"
+  ],
+  "truePeakDb": -12.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_soft_3": {
+  "file": "mat_soft_3.mp3",
+  "durationMs": 200,
+  "peakDb": -9.4,
+  "lufs": -35.1,
+  "category": "mat_soft",
+  "sourceIds": [
+   "330249"
+  ],
+  "truePeakDb": -9.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_pearl_1": {
+  "file": "mat_pearl_1.mp3",
+  "durationMs": 79,
+  "peakDb": -6.4,
+  "lufs": -31.7,
+  "category": "mat_pearl",
+  "sourceIds": [
+   "448346"
+  ],
+  "truePeakDb": -5.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_pearl_2": {
+  "file": "mat_pearl_2.mp3",
+  "durationMs": 165,
+  "peakDb": -5.9,
+  "lufs": -31.7,
+  "category": "mat_pearl",
+  "sourceIds": [
+   "774258"
+  ],
+  "truePeakDb": -5.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "mat_pearl_3": {
+  "file": "mat_pearl_3.mp3",
+  "durationMs": 79,
+  "peakDb": -4.4,
+  "lufs": -32.8,
+  "category": "mat_pearl",
+  "sourceIds": [
+   "250925"
+  ],
+  "truePeakDb": -4.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tray_1": {
+  "file": "tray_1.mp3",
+  "durationMs": 300,
+  "peakDb": -5.9,
+  "lufs": -29.3,
+  "category": "tray",
+  "sourceIds": [
+   "646781"
+  ],
+  "truePeakDb": -5.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tray_2": {
+  "file": "tray_2.mp3",
+  "durationMs": 230,
+  "peakDb": -6.0,
+  "lufs": -29.3,
+  "category": "tray",
+  "sourceIds": [
+   "774258"
+  ],
+  "truePeakDb": -5.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tray_3": {
+  "file": "tray_3.mp3",
+  "durationMs": 328,
+  "peakDb": -6.0,
+  "lufs": -29.4,
+  "category": "tray",
+  "sourceIds": [
+   "321487"
+  ],
+  "truePeakDb": -5.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tray_4": {
+  "file": "tray_4.mp3",
+  "durationMs": 184,
+  "peakDb": -4.5,
+  "lufs": -29.8,
+  "category": "tray",
+  "sourceIds": [
+   "702329"
+  ],
+  "truePeakDb": -4.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "nope_1": {
+  "file": "nope_1.mp3",
+  "durationMs": 143,
+  "peakDb": -7.5,
+  "lufs": -31.8,
+  "category": "nope",
+  "sourceIds": [
+   "186404"
+  ],
+  "truePeakDb": -7.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "nope_2": {
+  "file": "nope_2.mp3",
+  "durationMs": 138,
+  "peakDb": -10.8,
+  "lufs": -31.5,
+  "category": "nope",
+  "sourceIds": [
+   "676457"
+  ],
+  "truePeakDb": -10.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "whoosh_1": {
+  "file": "whoosh_1.mp3",
+  "durationMs": 260,
+  "peakDb": -1.6,
+  "lufs": -21.0,
+  "category": "whoosh",
+  "sourceIds": [
+   "850167"
+  ],
+  "truePeakDb": -1.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "whoosh_2": {
+  "file": "whoosh_2.mp3",
+  "durationMs": 300,
+  "peakDb": -1.7,
+  "lufs": -20.8,
+  "category": "whoosh",
+  "sourceIds": [
+   "75544"
+  ],
+  "truePeakDb": -1.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "whoosh_3": {
+  "file": "whoosh_3.mp3",
+  "durationMs": 170,
+  "peakDb": -1.7,
+  "lufs": -20.9,
+  "category": "whoosh",
+  "sourceIds": [
+   "257713"
+  ],
+  "truePeakDb": -1.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "jingle_1": {
+  "file": "jingle_1.mp3",
+  "durationMs": 500,
+  "peakDb": -3.0,
+  "lufs": -22.5,
+  "category": "jingle",
+  "sourceIds": [
+   "841403"
+  ],
+  "truePeakDb": -1.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "jingle_2": {
+  "file": "jingle_2.mp3",
+  "durationMs": 510,
+  "peakDb": -2.0,
+  "lufs": -21.2,
+  "category": "jingle",
+  "sourceIds": [
+   "431156"
+  ],
+  "truePeakDb": -1.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "jingle_3": {
+  "file": "jingle_3.mp3",
+  "durationMs": 590,
+  "peakDb": -7.7,
+  "lufs": -20.7,
+  "category": "jingle",
+  "sourceIds": [
+   "871035"
+  ],
+  "truePeakDb": -5.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "jingle_4": {
+  "file": "jingle_4.mp3",
+  "durationMs": 520,
+  "peakDb": -1.8,
+  "lufs": -23.5,
+  "category": "jingle",
+  "sourceIds": [
+   "503229"
+  ],
+  "truePeakDb": -1.7,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_1": {
+  "file": "note_1.mp3",
+  "durationMs": 638,
+  "peakDb": -3.2,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "691805"
+  ],
+  "truePeakDb": -3.2,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_2": {
+  "file": "note_2.mp3",
+  "durationMs": 537,
+  "peakDb": -3.0,
+  "lufs": -21.9,
+  "category": "note",
+  "sourceIds": [
+   "691805"
+  ],
+  "truePeakDb": -2.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_3": {
+  "file": "note_3.mp3",
+  "durationMs": 589,
+  "peakDb": -9.8,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "536549"
+  ],
+  "truePeakDb": -9.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_4": {
+  "file": "note_4.mp3",
+  "durationMs": 495,
+  "peakDb": -9.6,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "536549"
+  ],
+  "truePeakDb": -9.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_5": {
+  "file": "note_5.mp3",
+  "durationMs": 584,
+  "peakDb": -4.3,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "691797"
+  ],
+  "truePeakDb": -4.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_6": {
+  "file": "note_6.mp3",
+  "durationMs": 520,
+  "peakDb": -4.1,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "691797"
+  ],
+  "truePeakDb": -4.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_7": {
+  "file": "note_7.mp3",
+  "durationMs": 762,
+  "peakDb": -9.6,
+  "lufs": -21.7,
+  "category": "note",
+  "sourceIds": [
+   "352493"
+  ],
+  "truePeakDb": -9.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "note_8": {
+  "file": "note_8.mp3",
+  "durationMs": 679,
+  "peakDb": -9.8,
+  "lufs": -21.8,
+  "category": "note",
+  "sourceIds": [
+   "352493"
+  ],
+  "truePeakDb": -9.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "order_1": {
+  "file": "order_1.mp3",
+  "durationMs": 542,
+  "peakDb": -3.0,
+  "lufs": -19.5,
+  "category": "order",
+  "sourceIds": [
+   "691805",
+   "691797"
+  ],
+  "truePeakDb": -3.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "order_2": {
+  "file": "order_2.mp3",
+  "durationMs": 690,
+  "peakDb": -3.2,
+  "lufs": -18.5,
+  "category": "order",
+  "sourceIds": [
+   "448346",
+   "841403"
+  ],
+  "truePeakDb": -2.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "order_3": {
+  "file": "order_3.mp3",
+  "durationMs": 900,
+  "peakDb": -6.7,
+  "lufs": -18.0,
+  "category": "order",
+  "sourceIds": [
+   "352493",
+   "348923"
+  ],
+  "truePeakDb": -6.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "win_1": {
+  "file": "win_1.mp3",
+  "durationMs": 2901,
+  "peakDb": -8.2,
+  "lufs": -18.0,
+  "category": "win",
+  "sourceIds": [
+   "540295"
+  ],
+  "truePeakDb": -8.2,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "win_2": {
+  "file": "win_2.mp3",
+  "durationMs": 2800,
+  "peakDb": -3.4,
+  "lufs": -18.0,
+  "category": "win",
+  "sourceIds": [
+   "361427"
+  ],
+  "truePeakDb": -2.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "shimmer_1": {
+  "file": "shimmer_1.mp3",
+  "durationMs": 2901,
+  "peakDb": -8.4,
+  "lufs": -18.0,
+  "category": "shimmer",
+  "sourceIds": [
+   "373395"
+  ],
+  "truePeakDb": -8.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "shimmer_2": {
+  "file": "shimmer_2.mp3",
+  "durationMs": 2950,
+  "peakDb": -7.6,
+  "lufs": -18.0,
+  "category": "shimmer",
+  "sourceIds": [
+   "874685"
+  ],
+  "truePeakDb": -7.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "unlock_1": {
+  "file": "unlock_1.mp3",
+  "durationMs": 1440,
+  "peakDb": -12.5,
+  "lufs": -18.0,
+  "category": "unlock",
+  "sourceIds": [
+   "218459",
+   "375599"
+  ],
+  "truePeakDb": -12.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "achieve_1": {
+  "file": "achieve_1.mp3",
+  "durationMs": 1460,
+  "peakDb": -3.1,
+  "lufs": -18.1,
+  "category": "achieve",
+  "sourceIds": [
+   "157277",
+   "373395"
+  ],
+  "truePeakDb": -3.1,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "paper_1": {
+  "file": "paper_1.mp3",
+  "durationMs": 1170,
+  "peakDb": -1.5,
+  "lufs": -20.4,
+  "category": "paper",
+  "sourceIds": [
+   "181054"
+  ],
+  "truePeakDb": -1.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "paper_2": {
+  "file": "paper_2.mp3",
+  "durationMs": 1111,
+  "peakDb": -3.3,
+  "lufs": -20.3,
+  "category": "paper",
+  "sourceIds": [
+   "181053"
+  ],
+  "truePeakDb": -3.2,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "paper_3": {
+  "file": "paper_3.mp3",
+  "durationMs": 891,
+  "peakDb": -1.7,
+  "lufs": -21.3,
+  "category": "paper",
+  "sourceIds": [
+   "353125"
+  ],
+  "truePeakDb": -1.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tissue_1": {
+  "file": "tissue_1.mp3",
+  "durationMs": 460,
+  "peakDb": -1.8,
+  "lufs": -20.6,
+  "category": "tissue",
+  "sourceIds": [
+   "705340"
+  ],
+  "truePeakDb": -1.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "tissue_2": {
+  "file": "tissue_2.mp3",
+  "durationMs": 410,
+  "peakDb": -1.9,
+  "lufs": -20.3,
+  "category": "tissue",
+  "sourceIds": [
+   "338194"
+  ],
+  "truePeakDb": -1.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "box_open_1": {
+  "file": "box_open_1.mp3",
+  "durationMs": 700,
+  "peakDb": -1.8,
+  "lufs": -20.5,
+  "category": "box_open",
+  "sourceIds": [
+   "364740"
+  ],
+  "truePeakDb": -1.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "box_open_2": {
+  "file": "box_open_2.mp3",
+  "durationMs": 1139,
+  "peakDb": -1.5,
+  "lufs": -20.7,
+  "category": "box_open",
+  "sourceIds": [
+   "459436"
+  ],
+  "truePeakDb": -1.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "box_close_1": {
+  "file": "box_close_1.mp3",
+  "durationMs": 360,
+  "peakDb": -1.6,
+  "lufs": -28.3,
+  "category": "box_close",
+  "sourceIds": [
+   "573649"
+  ],
+  "truePeakDb": -1.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "box_close_2": {
+  "file": "box_close_2.mp3",
+  "durationMs": 370,
+  "peakDb": -5.0,
+  "lufs": -24.7,
+  "category": "box_close",
+  "sourceIds": [
+   "788095"
+  ],
+  "truePeakDb": -4.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "sticker_1": {
+  "file": "sticker_1.mp3",
+  "durationMs": 378,
+  "peakDb": -3.5,
+  "lufs": -20.0,
+  "category": "sticker",
+  "sourceIds": [
+   "369915"
+  ],
+  "truePeakDb": -3.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "sticker_2": {
+  "file": "sticker_2.mp3",
+  "durationMs": 1200,
+  "peakDb": -1.7,
+  "lufs": -20.0,
+  "category": "sticker",
+  "sourceIds": [
+   "475169"
+  ],
+  "truePeakDb": -1.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ribbon_1": {
+  "file": "ribbon_1.mp3",
+  "durationMs": 455,
+  "peakDb": -1.6,
+  "lufs": -21.0,
+  "category": "ribbon",
+  "sourceIds": [
+   "841508"
+  ],
+  "truePeakDb": -1.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ribbon_2": {
+  "file": "ribbon_2.mp3",
+  "durationMs": 620,
+  "peakDb": -3.6,
+  "lufs": -20.5,
+  "category": "ribbon",
+  "sourceIds": [
+   "493505"
+  ],
+  "truePeakDb": -3.5,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "coin_1": {
+  "file": "coin_1.mp3",
+  "durationMs": 87,
+  "peakDb": -5.9,
+  "lufs": -30.3,
+  "category": "coin",
+  "sourceIds": [
+   "235483"
+  ],
+  "truePeakDb": -5.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "coin_2": {
+  "file": "coin_2.mp3",
+  "durationMs": 92,
+  "peakDb": -4.4,
+  "lufs": -30.5,
+  "category": "coin",
+  "sourceIds": [
+   "235483"
+  ],
+  "truePeakDb": -3.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "coin_3": {
+  "file": "coin_3.mp3",
+  "durationMs": 508,
+  "peakDb": -10.9,
+  "lufs": -30.4,
+  "category": "coin",
+  "sourceIds": [
+   "235483"
+  ],
+  "truePeakDb": -10.8,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_tap_1": {
+  "file": "ui_tap_1.mp3",
+  "durationMs": 64,
+  "peakDb": -16.9,
+  "lufs": -39.0,
+  "category": "ui_tap",
+  "sourceIds": [
+   "321083"
+  ],
+  "truePeakDb": -16.9,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_tap_2": {
+  "file": "ui_tap_2.mp3",
+  "durationMs": 40,
+  "peakDb": -11.9,
+  "lufs": -39.0,
+  "category": "ui_tap",
+  "sourceIds": [
+   "840321"
+  ],
+  "truePeakDb": -11.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_tap_3": {
+  "file": "ui_tap_3.mp3",
+  "durationMs": 82,
+  "peakDb": -11.5,
+  "lufs": -39.1,
+  "category": "ui_tap",
+  "sourceIds": [
+   "766640"
+  ],
+  "truePeakDb": -11.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_back_1": {
+  "file": "ui_back_1.mp3",
+  "durationMs": 127,
+  "peakDb": -12.0,
+  "lufs": -29.9,
+  "category": "ui",
+  "sourceIds": [
+   "220200"
+  ],
+  "truePeakDb": -12.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_toggle_1": {
+  "file": "ui_toggle_1.mp3",
+  "durationMs": 83,
+  "peakDb": -12.0,
+  "lufs": -39.4,
+  "category": "ui",
+  "sourceIds": [
+   "424987"
+  ],
+  "truePeakDb": -12.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_open_1": {
+  "file": "ui_open_1.mp3",
+  "durationMs": 415,
+  "peakDb": -6.9,
+  "lufs": -24.0,
+  "category": "ui",
+  "sourceIds": [
+   "566189"
+  ],
+  "truePeakDb": -6.4,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "ui_close_1": {
+  "file": "ui_close_1.mp3",
+  "durationMs": 300,
+  "peakDb": -3.1,
+  "lufs": -28.4,
+  "category": "ui",
+  "sourceIds": [
+   "566189"
+  ],
+  "truePeakDb": -3.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "undo_1": {
+  "file": "undo_1.mp3",
+  "durationMs": 270,
+  "peakDb": -1.7,
+  "lufs": -20.9,
+  "category": "undo",
+  "sourceIds": [
+   "75544"
+  ],
+  "truePeakDb": -1.6,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "hint_1": {
+  "file": "hint_1.mp3",
+  "durationMs": 634,
+  "peakDb": -3.3,
+  "lufs": -19.5,
+  "category": "hint",
+  "sourceIds": [
+   "127149"
+  ],
+  "truePeakDb": -3.3,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "slot_1": {
+  "file": "slot_1.mp3",
+  "durationMs": 99,
+  "peakDb": -6.0,
+  "lufs": -26.6,
+  "category": "slot",
+  "sourceIds": [
+   "546119"
+  ],
+  "truePeakDb": -6.0,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "fail_1": {
+  "file": "fail_1.mp3",
+  "durationMs": 900,
+  "peakDb": -3.7,
+  "lufs": -18.0,
+  "category": "fail",
+  "sourceIds": [
+   "536551"
+  ],
+  "truePeakDb": -3.7,
+  "lufsMode": "momentary-max",
+  "channels": 1,
+  "loop": false
+ },
+ "amb_room": {
+  "file": "amb_room.mp3",
+  "durationMs": 30000,
+  "peakDb": -25.4,
+  "lufs": -38.1,
+  "category": "ambience",
+  "sourceIds": [
+   "744447"
+  ],
+  "truePeakDb": -25.3,
+  "lufsMode": "integrated",
+  "channels": 2,
+  "loop": true
+ },
+ "music_cozy_1": {
+  "file": "music_cozy_1.mp3",
+  "durationMs": 20973,
+  "peakDb": -9.6,
+  "lufs": -24.0,
+  "category": "music",
+  "sourceIds": [
+   "615550"
+  ],
+  "truePeakDb": -9.6,
+  "lufsMode": "integrated",
+  "channels": 2,
+  "loop": true
+ }
+}
