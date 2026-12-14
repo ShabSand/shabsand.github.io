@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0f24" />
+    <title>CapitalCity: a stock market game where the skyline is the market, in your browser</title>
+    <meta name="description" content="Every tower is a company and it grows or crumbles with its share price. Buy before the news lands, sell before the crash. Eight levels and a daily market in your browser, pretend money, no account. The full game is a free iPhone app." />
+    <meta name="apple-itunes-app" content="app-id=6841148511" />
+    <link rel="canonical" href="https://shabsand.github.io/capitalcity/play/" />
+    <meta property="og:type" content="website" /><meta property="og:title" content="CapitalCity: Stock Market Game" />
+    <meta property="og:description" content="Every tower is a company. Buy before the news lands, sell before the crash. Eight levels in your browser, pretend money." />
+    <meta property="og:url" content="https://shabsand.github.io/capitalcity/play/" /><meta property="og:image" content="https://shabsand.github.io/capitalcity/play/og.png" />
+    <link rel="icon" type="image/png" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0f24; }
+      /* a phone-shaped stage on wide screens */
+      @media (min-width: 620px) { body { display: grid; place-items: center; background: #05071a; } #app { position: relative; width: min(100vw, calc(100vh * 0.5625)); height: 100vh; overflow: hidden; box-shadow: 0 0 60px #000a; } }
+      #demo-bar { display: none; }
+      @media (min-width: 900px) { #demo-bar { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: fixed; left: 28px; top: 28px; z-index: 40; max-width: 220px; font: 700 15px system-ui, sans-serif; color: #cfd6ff; } }
+      #demo-bar a { color: #0b0f24; background: #ffd24a; border-radius: 999px; padding: 8px 16px; text-decoration: none; }
+      #demo-end { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #05071ae6; font: 700 18px system-ui, sans-serif; color: #fff; text-align: center; }
+      #demo-end div { max-width: 300px; padding: 24px; }
+      #demo-end img { width: 112px; border-radius: 26px; }
+      #demo-end a { display: inline-block; margin-top: 14px; color: #0b0f24; background: #ffd24a; border-radius: 999px; padding: 12px 22px; text-decoration: none; }
+      #demo-end button { display: block; margin: 14px auto 0; background: none; border: 0; color: #cfd6ff; font: 600 14px system-ui; text-decoration: underline; cursor: pointer; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-pCc0GAXI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRVaQnzA.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>CapitalCity needs JavaScript.</noscript>
+  </body>
+</html>
