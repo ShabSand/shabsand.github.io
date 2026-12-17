@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron filings simulator: see a magnetic field online</title>
+<meta name="description" content="Drag bar magnets under a sheet of iron filings and watch the magnetic field appear. Add a second magnet, a compass and field lines. Free, in your browser, no sign-up.">
+<link rel="canonical" href="https://shabsand.github.io/iron-filings-simulator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Iron filings simulator"><meta property="og:description" content="Drag a bar magnet under thousands of iron filings and watch the field appear."><meta property="og:url" content="https://shabsand.github.io/iron-filings-simulator/"><meta property="og:image" content="https://shabsand.github.io/og/filings.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../ferro/play/brand/ferro-192.png"><link rel="stylesheet" href="../lab/lab.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Iron filings simulator","url":"https://shabsand.github.io/iron-filings-simulator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SHABSAND","url":"https://shabsand.github.io/"}}</script>
+</head><body><div class="wrap">
+<nav class="top"><b><a href="../">SHABSAND Games</a></b><a href="../chladni-plate-simulator/">Chladni plate simulator</a><a href="../snowflake-generator/">Snowflake generator</a></nav>
+<h1>Iron filings simulator</h1>
+<p class="lead">Drag a bar magnet under a sheet of iron filings and watch its magnetic field appear. Add a second magnet to see the two fields meet.</p>
+<div class="bench">
+  <div class="plate"><canvas id="sheet" width="900" height="720" style="background:#f4f2ea" aria-label="Iron filings on a sheet of paper over a bar magnet. Drag a magnet to move it, drag its end to turn it."></canvas></div>
+  <div class="panel">
+    <div class="row" role="group" aria-label="Set-ups"><button data-set="one" aria-pressed="true">One magnet</button><button data-set="pull">N facing S</button><button data-set="push">N facing N</button><button data-set="side">Side by side</button></div>
+    <div><label for="t1">Turn magnet 1 <output id="t1o"></output></label><input type="range" id="t1" min="0" max="359"></div>
+    <div id="m2" hidden><label for="t2">Turn magnet 2 <output id="t2o"></output></label><input type="range" id="t2" min="0" max="359"></div>
+    <div class="row"><button id="tap" class="main">Tap the paper</button><button id="pour">Fresh filings</button></div>
+    <div class="row"><button id="lines" aria-pressed="false">Show field lines</button><button id="comp" aria-pressed="true">Compass</button><button id="save">Save picture</button></div>
+    <p class="note">Drag a magnet by its middle to move it, by its end to turn it. Drag the compass anywhere.</p>
+  </div>
+</div>
+<section class="game"><img src="../ferro/play/brand/ferro-192.png" alt="" width="72" height="72"><div><h2>Ferro: the iron filings game</h2><p>Your thumb is the magnet. Drag thousands of filings through the gap and into the mould without losing the tail. A new puzzle every day, and the first six levels, in your browser.</p><div class="row"><a class="btn main" href="../ferro/play/">Play in the browser</a><a class="btn" href="https://apps.apple.com/app/id6839507598?pt=129544961&amp;ct=filings&amp;mt=8">Free on iPhone</a></div></div></section>
+<h2>Why the filings draw lines</h2>
+<p>Iron becomes a magnet while it sits in a magnetic field. Each filing is a thin splinter, so it turns until it points along the field, like a compass needle. Thousands of them together show the shape of something you cannot see.</p>
+<p>They need a nudge. Friction with the paper holds them still, which is why teachers tap the sheet. Far from the magnet the pull is too weak to turn them, so there they stay in a jumble.</p>
+<h2>Things to try</h2>
+<ul><li>Put an N end close to an S end. The lines run straight across the gap.</li><li>Turn one magnet round so two N ends face each other. The lines bend away from each other. Move the compass slowly through the middle of the gap and the needle swings round, because the two fields cancel there.</li><li>Walk the compass around one magnet. Which way does the red end point at the N end, and which way at the S end?</li><li>Choose Side by side, then flip one with Turn magnet 2. When is the field outside weaker? (When N lies beside S.)</li></ul>
+<h2>For the classroom</h2>
+<p>This is the classic filings demonstration without the mess. It runs in an ordinary browser, with no account and nothing to install. The picture can be saved for a worksheet.</p>
+<h2>How it is calculated, and its limits</h2>
+<p>Each magnet is treated as a row of north poles on one end and south poles on the other. At every filing the pull of all the poles is added up, and the filing turns towards that direction, faster where the field is stronger. Close to a pole it also creeps inwards. Real filings also stick to each other in chains, and real magnets pull each other across the table. This page leaves both out.</p>
+<footer>Made by <a href="../">SHABSAND</a>, who make small physics puzzles. Questions or ideas: contact@shabsand.com. This page has no ads, no cookies and no analytics.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('sheet'),c=cv.getContext('2d'),W=900,H=720,L=210,B=58,N=matchMedia('(max-width:820px)').matches?7000:11000;
+const X=new Float32Array(N),Y=new Float32Array(N),T=new Float32Array(N),R=new Float32Array(N);
+let mags=[],comp={x:760,y:130,a:0,on:true},energy=1,lines=false,P=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pour(){for(let i=0;i<N;i++){X[i]=Math.random()*W;Y[i]=Math.random()*H;T[i]=Math.random()*Math.PI;R[i]=2.6+Math.random()*3.4}energy=1}
+function poles(){P=[];for(const m of mags){const a=Math.cos(m.a),b=Math.sin(m.a);for(const q of[1,-1])for(let j=-2;j<=2;j++){const u=q*(L/2-7),v=j*B/5.2;P.push([m.x+u*a-v*b,m.y+u*b+v*a,q])}}}
+let bx=0,by=0,gx=0,gy=0;
+function at(x,y){bx=by=gx=gy=0;for(const p of P){const dx=x-p[0],dy=y-p[1],r2=dx*dx+dy*dy+120,k=1/(r2*Math.sqrt(r2));bx+=p[2]*dx*k;by+=p[2]*dy*k;gx-=dx*k;gy-=dy*k}return Math.hypot(bx,by)}
+function step(){for(let i=0;i<N;i++){const f=at(X[i],Y[i])*9000,w=Math.min(1,f*f*.9)*energy;const d=Math.atan2(by,bx)-T[i];T[i]+=Math.sin(2*d)*.5*w+(Math.random()-.5)*.06*energy*(1-w);if(f>.35){const g=Math.hypot(gx,gy)||1,v=.55*energy*Math.min(1,f);X[i]+=gx/g*v+(Math.random()-.5)*.7*energy;Y[i]+=gy/g*v+(Math.random()-.5)*.7*energy}}energy*=.985;if(energy<.04)energy=0}
+function bar(m){c.save();c.translate(m.x,m.y);c.rotate(m.a);c.globalAlpha=.82;c.fillStyle='#b23a2e';c.fillRect(0,-B/2,L/2,B);c.fillStyle='#3d5f7d';c.fillRect(-L/2,-B/2,L/2,B);c.globalAlpha=1;c.fillStyle='#fff';c.font='600 26px Segoe UI,sans-serif';c.textAlign='center';c.textBaseline='middle';for(const[t,x]of[['N',L/2-34],['S',-L/2+34]]){c.save();c.translate(x,0);c.rotate(-m.a);c.fillText(t,0,1);c.restore()}c.restore()}
+function trace(){c.strokeStyle='#0c5a50';c.lineWidth=1.6;for(const m of mags)for(let j=0;j<18;j++){const t=-1.9+3.8*j/17+m.a;let x=m.x+Math.cos(m.a)*(L/2-7)+Math.cos(t)*24,y=m.y+Math.sin(m.a)*(L/2-7)+Math.sin(t)*24;c.beginPath();c.moveTo(x,y);for(let k=0;k<700;k++){const f=at(x,y);if(!f)break;x+=bx/f*4;y+=by/f*4;c.lineTo(x,y);if(x<-400||y<-400||x>W+400||y>H+400||P.some(p=>p[2]<0&&Math.hypot(x-p[0],y-p[1])<12))break}c.stroke()}}
+function draw(){c.fillStyle='#f4f2ea';c.fillRect(0,0,W,H);mags.forEach(bar);c.lineCap='round';for(let s=0;s<3;s++){c.strokeStyle=['#22282b','#3a4246','#59636a'][s];c.lineWidth=[1.5,1.3,1.1][s];c.beginPath();for(let i=s;i<N;i+=3){const a=Math.cos(T[i])*R[i],b=Math.sin(T[i])*R[i];c.moveTo(X[i]-a,Y[i]-b);c.lineTo(X[i]+a,Y[i]+b)}c.stroke()}if(lines)trace();if(comp.on){at(comp.x,comp.y);comp.a=Math.atan2(by,bx);c.save();c.translate(comp.x,comp.y);c.fillStyle='#fffdf6';c.strokeStyle='#b87a17';c.lineWidth=5;c.beginPath();c.arc(0,0,34,0,7);c.fill();c.stroke();c.rotate(comp.a);c.fillStyle='#b23a2e';c.beginPath();c.moveTo(27,0);c.lineTo(0,7);c.lineTo(0,-7);c.fill();c.fillStyle='#3d5f7d';c.beginPath();c.moveTo(-27,0);c.lineTo(0,7);c.lineTo(0,-7);c.fill();c.restore()}}
+let dirty=true;function tick(){if(energy>0){step();dirty=true}if(dirty){draw();dirty=false}requestAnimationFrame(tick)}
+const deg=a=>((Math.round(a*180/Math.PI)%360)+360)%360;
+function ui(){poles();$('m2').hidden=mags.length<2;mags.forEach((m,i)=>{$('t'+(i+1)).value=deg(m.a);$('t'+(i+1)+'o').textContent=deg(m.a)+'°'});dirty=true}
+const SETS={one:[[450,360,0]],pull:[[270,360,0],[630,360,0]],push:[[270,360,0],[630,360,Math.PI]],side:[[450,290,0],[450,430,0]]};
+function load(k){mags=SETS[k].map(([x,y,a])=>({x,y,a}));document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===k));ui();pour()}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>load(b.dataset.set));
+for(const i of[0,1])$('t'+(i+1)).oninput=e=>{mags[i].a=e.target.value*Math.PI/180;energy=Math.max(energy,.8);ui()};
+$('tap').onclick=()=>{for(let i=0;i<N;i++){X[i]+=(Math.random()-.5)*5;Y[i]+=(Math.random()-.5)*5}energy=1};$('pour').onclick=()=>pour();
+$('lines').onclick=e=>{lines=!lines;e.currentTarget.setAttribute('aria-pressed',lines);dirty=true};$('comp').onclick=e=>{comp.on=!comp.on;e.currentTarget.setAttribute('aria-pressed',comp.on);dirty=true};
+$('save').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='iron-filings.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+let drag=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.onpointerdown=e=>{const[x,y]=pos(e);if(comp.on&&Math.hypot(x-comp.x,y-comp.y)<46)drag={k:'c',dx:comp.x-x,dy:comp.y-y};else for(const m of[...mags].reverse()){const dx=x-m.x,dy=y-m.y,u=dx*Math.cos(m.a)+dy*Math.sin(m.a),v=-dx*Math.sin(m.a)+dy*Math.cos(m.a);if(Math.abs(u)<L/2+16&&Math.abs(v)<B/2+16){drag=Math.abs(u)>L*.3?{k:'t',m,o:Math.atan2(dy,dx)-m.a}:{k:'m',m,dx:-dx,dy:-dy};break}}if(drag)cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const[x,y]=pos(e),cl=(v,h)=>Math.max(30,Math.min(h-30,v));if(drag.k==='c'){comp.x=cl(x+drag.dx,W);comp.y=cl(y+drag.dy,H);dirty=true;return}if(drag.k==='m'){drag.m.x=cl(x+drag.dx,W);drag.m.y=cl(y+drag.dy,H)}else drag.m.a=Math.atan2(y-drag.m.y,x-drag.m.x)-drag.o;energy=Math.max(energy,.85);ui()};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+load('one');for(let i=0;i<(still?200:25);i++)step();draw();requestAnimationFrame(tick);
+</script></body></html>

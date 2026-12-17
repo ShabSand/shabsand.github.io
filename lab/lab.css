@@ -1,0 +1,23 @@
+/* Bench layout: the experiment on the left, its controls on the right, the explanation under both. */
+:root { --bench:#dfe5e3; --sheet:#eef2f0; --ink:#14201e; --soft:#4a5b57; --line:#b3c0bc; --verdigris:#0c5a50; --plate:#1a2022; --brass:#b87a17;
+  --display:"Avenir Next Condensed","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",sans-serif; --body:"Avenir Next","Segoe UI",system-ui,sans-serif; color-scheme:light; }
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bench);color:var(--ink);font:17px/1.55 var(--body)}
+a{color:var(--verdigris)} .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:15px;margin-bottom:14px}.top b{font-weight:600}
+h1{font:600 clamp(30px,5vw,46px)/1.05 var(--display);letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h2{font:600 26px/1.15 var(--display);margin:40px 0 8px;text-wrap:balance} h3{font-size:17px;margin:20px 0 2px}
+p,li{max-width:66ch} .lead{font-size:18px;color:var(--soft);margin:0 0 18px}
+.bench{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)} @media(min-width:820px){.bench{grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr)}}
+.plate{position:relative;background:var(--plate);border-radius:4px;line-height:0;box-shadow:0 1px 0 #fff6 inset,0 14px 30px -18px #0c1a17}
+.plate canvas{display:block;width:100%;height:auto;border-radius:4px;touch-action:none;cursor:crosshair}
+.read{position:absolute;left:10px;bottom:10px;background:#0d1213cc;color:#f1e7d0;font:15px/1.35 var(--body);font-variant-numeric:tabular-nums;padding:6px 10px;border-radius:3px;pointer-events:none}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+label{display:block;font-weight:600;font-size:15px} label output{float:right;font-weight:400;font-variant-numeric:tabular-nums;color:var(--soft)}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--verdigris);height:26px}
+.row{display:flex;flex-wrap:wrap;gap:8px} button,.btn{font:600 15px/1.2 var(--body);padding:10px 14px;min-height:42px;border-radius:4px;border:1px solid var(--verdigris);background:transparent;color:var(--verdigris);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:#0c5a5014} .main{background:var(--verdigris);color:#f4fbf9} .main:hover{background:#094840} button[aria-pressed=true]{background:var(--verdigris);color:#f4fbf9}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px} .note{font-size:14px;color:var(--soft);margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:12px}.figs button{padding:0;border:2px solid transparent;background:none;display:block;min-height:0}.figs button[aria-pressed=true]{border-color:var(--brass)}.figs canvas{display:block;width:100%;height:auto;border-radius:2px}
+.game{display:grid;gap:16px;align-items:center;background:var(--plate);color:#e9efec;border-radius:4px;padding:20px;margin-top:36px;grid-template-columns:72px minmax(0,1fr)}.game img{width:72px;height:72px;border-radius:16px}.game h2{margin:0 0 4px}.game p{margin:0 0 12px;color:#bccac5}.game .btn{border-color:#8fd0c4;color:#c9f0e8}.game .main{background:#c9f0e8;color:#0d2a25;border-color:#c9f0e8}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--soft)} .eq{font:italic 18px/1.5 Georgia,serif;overflow-x:auto}

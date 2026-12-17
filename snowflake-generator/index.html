@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowflake generator: grow one from your name</title>
+<meta name="description" content="Type a name and watch a snowflake grow from it. The same name always grows the same snowflake. Save the picture or send the link. Free, in your browser, no sign-up.">
+<link rel="canonical" href="https://shabsand.github.io/snowflake-generator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Grow a snowflake from your name"><meta property="og:description" content="Type a name and watch its snowflake grow. The same name always grows the same one."><meta property="og:url" content="https://shabsand.github.io/snowflake-generator/"><meta property="og:image" content="https://shabsand.github.io/og/snowflake.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../frostline/play/brand/frost-192.png"><link rel="stylesheet" href="../lab/lab.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Snowflake generator","url":"https://shabsand.github.io/snowflake-generator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SHABSAND","url":"https://shabsand.github.io/"}}</script>
+</head><body><div class="wrap">
+<nav class="top"><b><a href="../">SHABSAND Games</a></b><a href="../chladni-plate-simulator/">Chladni plate simulator</a><a href="../iron-filings-simulator/">Iron filings simulator</a></nav>
+<h1>Snowflake generator</h1>
+<p class="lead">Type a name and watch a snowflake grow from it. The same name always grows the same snowflake, so you can send someone theirs.</p>
+<div class="bench">
+  <div class="plate"><canvas id="flake" width="720" height="720" style="cursor:default" aria-label="A snowflake growing from a tiny hexagon"></canvas><div class="read" id="read"></div></div>
+  <div class="panel">
+    <form id="form"><label for="name">Grow a snowflake from a name</label><input id="name" type="text" maxlength="40" autocomplete="off" placeholder="Type a name" style="width:100%;font:18px/1.2 var(--body);padding:11px 12px;margin:6px 0 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)"><div class="row"><button class="main" type="submit">Grow it</button><button type="button" id="any">Surprise me</button></div></form>
+    <p class="note">The same name always grows the same snowflake. The name stays in your browser and in the link you copy.</p>
+    <div class="row"><button id="share" class="main" hidden>Send this snowflake</button><button id="link">Copy link</button><button id="save">Save picture</button></div>
+    <details><summary style="cursor:pointer;font-weight:600;font-size:15px">Set the weather yourself</summary>
+      <div style="margin-top:12px"><label for="beta">Moisture in the cloud <output id="bo"></output></label><input type="range" id="beta" min="30" max="75"></div>
+      <div style="margin-top:10px"><label for="gamma">New moisture as it falls <output id="go"></output></label><input type="range" id="gamma" min="0" max="100"></div>
+      <p class="note" style="margin-top:8px">Move the second slider while it grows. The arms change from that moment on.</p>
+    </details>
+  </div>
+</div>
+<section class="game"><img src="../frostline/play/brand/frost-192.png" alt="" width="72" height="72"><div><h2>Frostline: the frost puzzle</h2><p>Plant frost on a cold window and make the crystals meet on the gold line. A new puzzle every day, and the first six levels, in your browser.</p><div class="row"><a class="btn main" href="../frostline/play/">Play in the browser</a><a class="btn" href="https://apps.apple.com/app/id6839508052?pt=129544961&amp;ct=snowflake&amp;mt=8">Free on iPhone</a></div></div></section>
+<h2>How a snowflake grows</h2>
+<p>A snowflake starts as a speck with six sides, because water molecules lock into a six-sided pattern when they freeze. Water vapour from the cloud settles on it. The corners stick out furthest, so they catch vapour first and grow faster, and that makes them stick out even more. Those corners become the six arms.</p>
+<p>The weather around the flake changes as it falls. All six arms meet the same change at the same moment, so they stay alike, while a flake that took another path through the cloud looks different.</p>
+<h2>What the name does</h2>
+<p>The letters are turned into a number, and the number sets the path through the cloud: how damp it is at the start, and when the air turns damper or drier. Nothing is drawn by hand. The shape comes out of the growth.</p>
+<h2>For the classroom</h2>
+<ul><li>Let everyone grow the flake of their own name, save the pictures and make a window of them.</li><li>Set the weather by hand. Which setting gives thin arms with many branches, and which gives a solid plate?</li><li>Change the second slider halfway. Can you find the place on the arms where the weather changed?</li></ul>
+<h2>The model, and its limits</h2>
+<p>The page runs a growth rule published by Clifford Reiter in 2005. The picture is a grid of six-sided cells. Vapour spreads between cells, and a cell freezes when it holds enough. It gives plates, stars and fern-like arms. It is flat, and it does not know the temperature, so it will not give needles, columns or the exact flake from a real cloud.</p>
+<footer>Made by <a href="../">SHABSAND</a>, who make small physics puzzles. Questions or ideas: contact@shabsand.com. This page has no ads, no cookies and no analytics.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('flake'),c=cv.getContext('2d'),W=720,M=521,C=260,RM=244;
+const K=new Uint8Array(M*M),Z=new Float32Array(M*M),orb=[];
+const im=c.createImageData(W,W),I0=new Uint32Array(W*W),I1=new Uint32Array(W*W),I2=new Uint32Array(W*W),w1=new Float32Array(W*W),w2=new Float32Array(W*W);
+const cell=(q,r)=>(r+C)*M+(q+C),dist=(q,r)=>Math.sqrt(q*q+r*r+q*r);
+// one twelfth of the flake is calculated and copied to the other eleven, so the six arms stay exactly alike
+const ID=new Uint32Array(M*M),ds=[];let n=0;for(let r=0;r<C;r++)for(let q=r;q<C;q++)if(dist(q,r)<C-2){n++;ds.push(dist(q,r));let a=q,b=r;for(let i=0;i<6;i++){orb.push(cell(a,b),cell(b,a));ID[cell(a,b)]=ID[cell(b,a)]=n;[a,b]=[-b,a+b]}}
+const OB=Uint32Array.from(orb),NR=new Uint32Array(n*6),u=new Float32Array(n+1),s=new Float32Array(n+1),t=new Uint8Array(n+1),TMP=new Float32Array(n);
+[1,-1,M,-M,M-1,1-M].forEach((d,j)=>{for(let i=0;i<n;i++)NR[i*6+j]=ID[OB[i*12]+d]}); // 0 = open air beyond the edge
+for(let y=0;y<W;y++)for(let x=0;x<W;x++){const k=y*W+x,sc=(2*RM/W)*1.02,X=(x-W/2)*sc,Y=(y-W/2)*sc,r=Y/(Math.sqrt(3)/2),q=X-r/2;let a=Math.floor(q),b=Math.floor(r),fa=q-a,fb=r-b;const cl=v=>Math.max(-C,Math.min(C-1,v));a=cl(a);b=cl(b);if(fa+fb<1){I0[k]=cell(a,b);I1[k]=cell(a+1,b);I2[k]=cell(a,b+1);w1[k]=fa;w2[k]=fb}else{I0[k]=cell(a+1,b+1);I1[k]=cell(a,b+1);I2[k]=cell(a+1,b);w1[k]=1-fa;w2[k]=1-fb}}
+let beta=.42,gamma=.001,alpha=1,plan=[],size=0,done=false,label='',manual=false,steps=0;
+function start(){K.fill(0);Z.fill(0);u.fill(beta);s.fill(0);t.fill(0);ice(ID[cell(0,0)],.6);size=0;steps=0;done=false;$('read').textContent=label?`Grown from the name ${label}`:manual?'Your weather':'A random path through the cloud'}
+function ice(i,z){t[i]=2;u[i]=0;for(let j=0;j<12;j++){const k=OB[(i-1)*12+j];K[k]=2;Z[k]=z}for(let j=0;j<6;j++){const o=NR[(i-1)*6+j];if(o&&!t[o]){t[o]=1;s[o]=u[o];u[o]=0}}}
+function step(){const a=alpha/12,fr=[];for(let i=0,p=0;i<n;i++,p+=6){const v=u[i+1];TMP[i]=v+a*(u[NR[p]]+u[NR[p+1]]+u[NR[p+2]]+u[NR[p+3]]+u[NR[p+4]]+u[NR[p+5]]-6*v)}for(let i=1;i<=n;i++){const v=TMP[i-1];if(t[i]===0)u[i]=v<1e-9?0:v;else if(t[i]===1){s[i]+=gamma+v;if(s[i]>=1)fr.push(i)}}const z=.3+.34*(Math.log10(gamma)+4)/2.25+.3*Math.abs(Math.sin(steps*.011));for(const i of fr){ice(i,z);if(ds[i-1]>size)size=ds[i-1]}steps++;if(size>RM-10||steps>14000){done=true;return}if(!manual)for(const p of plan)if(size>=p.at){gamma=p.g;alpha=p.a}}
+const px=new Uint32Array(im.data.buffer);
+const GM=new Float32Array(W*W),GZ=new Float32Array(W*W),BG=new Uint32Array(W*W);for(let y=0;y<W;y++)for(let x=0;x<W;x++){const v=1-Math.hypot(x/W-.5,y/W-.5)*.75;BG[y*W+x]=(255<<24|60*v<<16|36*v<<8|18*v)>>>0}
+function draw(){const h=Math.min(W/2-3,Math.ceil(size*W/(2*RM*1.02))+6),lo=W/2-h,hi=W/2+h,O=W*2+2;GM.fill(0);for(let y=lo;y<hi;y++)for(let x=lo;x<hi;x++){const k=y*W+x,a=I0[k],b=I1[k],d=I2[k],p=w1[k],q=w2[k],f0=K[a]===2?1-p-q:0,f1=K[b]===2?p:0,f2=K[d]===2?q:0;GM[k]=f0+f1+f2;GZ[k]=Z[a]*f0+Z[b]*f1+Z[d]*f2}px.set(BG);for(let y=lo;y<hi;y++)for(let x=lo;x<hi;x++){const k=y*W+x,m=GM[k];if(m<.02)continue;const g0=BG[k],ring=Math.abs(GZ[k]-GZ[k-1])+Math.abs(GZ[k]-GZ[k-W]),rim=Math.min(1,(4-GM[k-2]-GM[k+2]-GM[k-W*2]-GM[k+W*2])*.5),lit=(GM[k+O]-GM[k-O])*.28,l=Math.min(1.1,Math.max(.16,.2+GZ[k]*.55+Math.min(.35,ring*2.2)+rim*.5+lit)),n=1-.6*m;px[k]=(255<<24|Math.min(255,(g0>>16&255)*n+m*(252*l+26))<<16|Math.min(255,(g0>>8&255)*n+m*(246*l+10))<<8|Math.min(255,(g0&255)*n+m*236*l))>>>0}c.putImageData(im,0,0)}
+function hash(t){let h=2166136261;for(const ch of t.normalize('NFC').trim().toLowerCase()){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function path(seed){const r=rnd(seed);for(let i=0;i<4;i++)r();manual=false;beta=.36+.2*r();plan=[];let at=0;while(at<RM){plan.push({at,g:Math.pow(10,-4+2.25*r()),a:.9+1.2*r()});at+=16+r()*52}gamma=plan[0].g;alpha=plan[0].a;sliders();start()}
+function sliders(){$('beta').value=Math.round(beta*100);$('bo').textContent=Math.round(beta*100)+'%';$('gamma').value=Math.round((Math.log10(gamma)+4)/2.3*100);$('go').textContent=gamma<.0004?'dry':gamma<.003?'some':'damp'}
+let cur='';function named(t,write=true){label=t.trim().slice(0,40);cur=label;path(hash(label));if(write)history.replaceState(0,'','#'+encodeURIComponent(label))}
+$('form').onsubmit=e=>{e.preventDefault();const t=$('name').value;if(t.trim())named(t);else $('name').focus()};
+$('any').onclick=()=>{label='';const s=(Math.random()*4294967296)>>>0;cur='~'+s.toString(36);path(s);history.replaceState(0,'','#'+cur)};
+$('beta').oninput=e=>{manual=true;label='';beta=e.target.value/100;sliders();start()};
+$('gamma').oninput=e=>{const was=manual;manual=true;label='';gamma=Math.pow(10,-4+2.3*e.target.value/100);$('go').textContent=gamma<.0004?'dry':gamma<.003?'some':'damp';if(done)start();else $('read').textContent='Your weather'};
+$('link').onclick=async e=>{const b=e.currentTarget,t=b.textContent;try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch{b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Copy link',2000)};
+// the picture: the flake with the name under it, sized for a phone screen
+function card(){const k=document.createElement('canvas');k.width=1080;k.height=1350;const x=k.getContext('2d');x.fillStyle='#08111d';x.fillRect(0,0,1080,1350);const g=x.createRadialGradient(540,560,60,540,560,820);g.addColorStop(0,'#12243e');g.addColorStop(1,'#060d17');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.imageSmoothingQuality='high';x.save();x.globalCompositeOperation='lighten';x.drawImage(cv,20,50,1040,1040);x.restore();x.fillStyle='#eef6ff';x.textAlign='center';if(label){let f=92;do{x.font=`600 ${f}px "Avenir Next Condensed","Franklin Gothic Medium","Arial Narrow",sans-serif`;f-=4}while(x.measureText(label).width>960&&f>30);x.fillText(label,540,1200)}x.fillStyle='#9fb6cf';x.font='30px "Avenir Next","Segoe UI",sans-serif';x.fillText(label?'This snowflake grew from a name. Grow yours:':'Grow a snowflake from your name:',540,label?1262:1215);x.fillText('shabsand.github.io/snowflake',540,label?1304:1257);return k}
+function finish(){if(!done){while(!done)step();draw()}}
+$('save').onclick=()=>{finish();card().toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='snowflake'+(label?'-'+label.replace(/[^\p{L}\p{N}]+/gu,'-'):'')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')};
+if(navigator.canShare){$('share').hidden=false;$('share').onclick=()=>{finish();card().toBlob(async b=>{const f=new File([b],'snowflake.png',{type:'image/png'}),d={text:label?`This snowflake grew from the name ${label}.`:'A snowflake I grew.',url:location.href};try{await navigator.share(navigator.canShare({files:[f]})?{...d,files:[f]}:d)}catch{}},'image/png')}}
+function tick(){if(!done){const t=performance.now();let i=0;while(i++<12&&!done&&performance.now()-t<11)step();draw()}requestAnimationFrame(tick)}
+let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+if(/^~[0-9a-z]{1,7}$/.test(h)){cur=h;path(parseInt(h.slice(1),36)>>>0)}else if(h){$('name').value=h.slice(0,40);named(h,false)}else{$('name').value='Winter';named('Winter',false)}
+addEventListener('hashchange',()=>location.reload());
+for(let i=0;i<700&&!done;i++)step();draw();requestAnimationFrame(tick);
+</script></body></html>

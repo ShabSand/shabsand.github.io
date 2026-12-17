@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shabsand.github.io/sitemap.xml

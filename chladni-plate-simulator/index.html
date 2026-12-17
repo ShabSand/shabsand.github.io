@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chladni plate simulator: free, online, plays your music</title>
+<meta name="description" content="A free cymatics simulator in your browser. Change the frequency and watch sand settle into Chladni figures, or let a song or your voice shake the plate. No sign-up.">
+<link rel="canonical" href="https://shabsand.github.io/chladni-plate-simulator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Chladni plate simulator"><meta property="og:description" content="Sand on a vibrating plate. Change the frequency, or let a song or your voice shake it."><meta property="og:url" content="https://shabsand.github.io/chladni-plate-simulator/"><meta property="og:image" content="https://shabsand.github.io/og/chladni.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../resona/play/brand/resona-192.png"><link rel="stylesheet" href="../lab/lab.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Chladni plate simulator","url":"https://shabsand.github.io/chladni-plate-simulator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SHABSAND","url":"https://shabsand.github.io/"}}</script>
+</head><body><div class="wrap">
+<nav class="top"><b><a href="../">SHABSAND Games</a></b><a href="../iron-filings-simulator/">Iron filings simulator</a><a href="../snowflake-generator/">Snowflake generator</a></nav>
+<h1>Chladni plate simulator</h1>
+<p class="lead">Sand on a vibrating plate. Change the frequency and it walks to the lines that stay still. You can also let a song or your own voice shake the plate.</p>
+<div class="bench">
+  <div class="plate"><canvas id="plate" width="720" height="720" aria-label="Sand on a vibrating square plate. Drag to push the sand."></canvas><div class="read" id="read" aria-live="polite"></div></div>
+  <div class="panel">
+    <div><label for="freq">Frequency <output id="freqOut"></output></label><input type="range" id="freq" min="0" max="1000" step="1"></div>
+    <div><label for="n">Half waves, n <output id="nOut"></output></label><input type="range" id="n" min="0" max="10" step="1"></div>
+    <div><label for="m">Half waves, m <output id="mOut"></output></label><input type="range" id="m" min="1" max="11" step="1"></div>
+    <div class="row"><button id="sign" aria-pressed="false">Other figure, same note</button><button id="shake">Scatter the sand</button></div>
+    <div class="row"><button id="song" class="main">Play a song from your device</button><button id="mic">Use the microphone</button><input type="file" id="file" accept="audio/*" hidden></div>
+    <audio id="audio" controls hidden style="width:100%"></audio>
+    <p class="note" id="msg">Sound stays on your device. Nothing is recorded or uploaded.</p>
+    <div class="row"><button id="save">Save picture</button><button id="link">Copy link to this figure</button></div>
+  </div>
+</div>
+<h2>Pick a figure</h2>
+<div class="figs" id="figs"></div>
+<section class="game"><img src="../resona/play/brand/resona-192.png" alt="" width="72" height="72"><div><h2>Resona: the puzzle on this plate</h2><p>Slide to change the tone and carry the sand into the cups. A new puzzle every day, and the first six levels, in your browser.</p><div class="row"><a class="btn main" href="../resona/play/">Play in the browser</a><a class="btn" href="https://apps.apple.com/app/id6839507995?pt=129544961&amp;ct=chladni&amp;mt=8">Free on iPhone</a></div></div></section>
+<h2>What you are looking at</h2>
+<p>When a metal plate rings, some parts of it swing up and down and some lines between them do not move at all. Sand gets thrown off the moving parts. It only comes to rest on the still lines, so it draws them. Physicists call them nodal lines, and the drawings are Chladni figures, after Ernst Chladni, who published them in 1787. He made them by running a violin bow along the edge of a plate.</p>
+<p>Higher notes split the plate into more moving parts, so the figure gets finer. Videos of sand or water doing this are often called cymatics.</p>
+<h2>How to use it</h2>
+<ul><li><b>Frequency</b> moves through the notes this plate likes. Between two of them the plate barely moves and the sand creeps, as on a real plate.</li><li><b>n and m</b> pick a figure directly by its number of half waves in each direction.</li><li><b>Other figure, same note</b> flips how the two wave patterns combine. Two different figures share one frequency.</li><li><b>Drag on the plate</b> to push the sand away, then watch it find the lines again.</li><li><b>Song or microphone</b>: the loudest pitch picks the figure and the volume sets how hard the plate shakes. A flute, a whistle or one held note gives the cleanest figures. A full song jumps between many.</li></ul>
+<h2>For the classroom</h2>
+<ul><li>Pick a figure and guess what happens to the lines when m goes up by one. Then move the slider and check. (More lines, closer together.)</li><li>Set n = 0 and m = 5, then n = 3 and m = 4. The figures look nothing alike, yet the frequency is the same. Why? (0² + 5² and 3² + 4² are both 25.) Can you find another pair?</li><li>Whistle a note that rises slowly. Does the figure change smoothly or in jumps? Why?</li></ul>
+<p>Every figure has its own link, so you can send a class straight to one. It runs in an ordinary browser, with no account and nothing to install.</p>
+<h2>The maths, and its limits</h2>
+<p class="eq">A(x, y) = cos(nπx) cos(mπy) ± cos(mπx) cos(nπy)</p>
+<p>The sand gathers where A = 0. Each grain takes a random step that is larger where the plate moves more. The frequency is taken as proportional to n² + m², with 22 Hz per unit chosen so the notes fall in a range you can sing. This is the usual teaching model for a square plate. A real plate has stiffness, a clamp in the middle and edges that bend, so its figures and frequencies differ from these.</p>
+<footer>Made by <a href="../">SHABSAND</a>, who make small physics puzzles. Questions or ideas: contact@shabsand.com. This page has no ads, no cookies and no analytics.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('plate'),cx=cv.getContext('2d'),W=720,G=180,UNIT=22,PI=Math.PI;
+const N=matchMedia('(max-width:820px)').matches?42000:64000;
+const px=new Float32Array(N),py=new Float32Array(N),col=new Uint32Array(N);
+const rgb=(r,g,b)=>(255<<24|b<<16|g<<8|r)>>>0;
+for(let i=0;i<N;i++){px[i]=Math.random();py[i]=Math.random();const t=Math.random(),d=.72+.28*Math.random();col[i]=t<.08?rgb(255,246,214):rgb(236*d,188*d,(96+50*t)*d)}
+const bg=new Uint32Array(W*W),im=cx.createImageData(W,W),buf=new Uint32Array(im.data.buffer);
+for(let y=0;y<W;y++)for(let x=0;x<W;x++){const b=24+14*Math.exp(-((x/W-.3)**2+(y/W-.22)**2)*3)+(Math.random()*3)+(((y*7)%11)<1?1.5:0);bg[y*W+x]=rgb(b,b*1.1,b*1.14)}
+const F=new Float32Array(G*G),T=new Float32Array(G*G),A=new Float32Array(G*G),DX=new Float32Array(G*G),DY=new Float32Array(G*G);
+function field(out,n,m,s){const a=new Float32Array(G),b=new Float32Array(G);for(let i=0;i<G;i++){const u=i/(G-1);a[i]=Math.cos(n*PI*u);b[i]=Math.cos(m*PI*u)}let k=0,mx=0;for(let y=0;y<G;y++)for(let x=0;x<G;x++,k++){out[k]=a[x]*b[y]+s*b[x]*a[y];mx=Math.max(mx,Math.abs(out[k]))}for(k=0;k<out.length;k++)out[k]/=mx||1}
+const MODES=[];for(let n=0;n<=10;n++)for(let m=Math.max(1,n+1);m<=11;m++)MODES.push({n,m,k:n*n+m*m,f:(n*n+m*m)*UNIT});MODES.sort((a,b)=>a.f-b.f);
+let n=3,m=5,s=-1,drive=1,settle=1,listening=null;
+const near=f=>MODES.reduce((a,b)=>Math.abs(b.f-f)<Math.abs(a.f-f)?b:a),toF=v=>60*Math.pow(4600/60,v/1000),toV=f=>Math.round(1000*Math.log(f/60)/Math.log(4600/60));
+function show(f){$('n').value=n;$('m').value=m;$('nOut').textContent=n;$('mOut').textContent=m;$('freqOut').textContent=Math.round(f)+' Hz';$('read').textContent=`n = ${n}, m = ${m}, about ${(n*n+m*m)*UNIT} Hz`;$('sign').setAttribute('aria-pressed',s>0);document.querySelectorAll('#figs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===[Math.min(n,m),Math.max(n,m),s].join()))}
+function set(a,b,c,f){n=a;m=b;s=c;if(n===m)s=1;field(T,n,m,s);const r=(n*n+m*m)*UNIT;f=f||r;if(!listening)drive=Math.max(.06,1/(1+((f-r)/r/.018)**2));$('freq').value=toV(f);show(f)}
+function grads(){for(let k=0;k<F.length;k++){F[k]+=(T[k]-F[k])*.16;A[k]=Math.abs(F[k])}for(let y=1;y<G-1;y++)for(let x=1;x<G-1;x++){const k=y*G+x;DX[k]=A[k+1]*A[k+1]-A[k-1]*A[k-1];DY[k]=A[k+G]*A[k+G]-A[k-G]*A[k-G]}}
+function step(){grads();const st=.019*Math.sqrt(drive),dr=.011*drive;if(drive<.02)return;for(let i=0;i<N;i++){const k=((py[i]*(G-1)+.5)|0)*G+((px[i]*(G-1)+.5)|0),a=A[k];const q=Math.random();if(a<.008+.11*q*q)continue;let x=px[i]+(Math.random()-.5)*st*a-DX[k]*dr*.8,y=py[i]+(Math.random()-.5)*st*a-DY[k]*dr;px[i]=x<0?-x:x>.9999?1.9998-x:x;py[i]=y<0?-y:y>.9999?1.9998-y:y}}
+function draw(){buf.set(bg);for(let i=0;i<N;i++){const p=((py[i]*(W-2))|0)*W+((px[i]*(W-2))|0);buf[p+W+1]=0xff0b0d0c}for(let i=0;i<N;i++){const p=((py[i]*(W-2))|0)*W+((px[i]*(W-2))|0);buf[p]=col[i];if(i&1)buf[p+1]=col[i]}cx.putImageData(im,0,0)}
+let an=null,fq=null,td=null,cand=null,cnt=0,ac=null;
+function hear(){an.getFloatFrequencyData(fq);an.getFloatTimeDomainData(td);let r=0;for(const v of td)r+=v*v;r=Math.sqrt(r/td.length);const hz=ac.sampleRate/an.fftSize;let bi=0,bv=-999;for(let i=Math.ceil(90/hz);i<4300/hz;i++)if(fq[i]>bv){bv=fq[i];bi=i}drive=Math.min(1,r*9);if(r<.006||bv<-85){drive=0;return}const md=near(bi*hz);if(cand===md)cnt++;else{cand=md;cnt=0}if(cnt===5&&(md.n!==n||md.m!==m)){set(md.n,md.m,(md.n+md.m)%2?-1:(md.k%3?1:-1),bi*hz)}else $('freqOut').textContent=Math.round(bi*hz)+' Hz'}
+function tick(){if(listening)hear();step();draw();requestAnimationFrame(tick)}
+function ctx(){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();if(!an){an=ac.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=.5;fq=new Float32Array(an.frequencyBinCount);td=new Float32Array(2048)}}
+let micStream=null,elSrc=null,micSrc=null;
+function stopMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micSrc.disconnect();micStream=null}$('mic').textContent='Use the microphone';$('mic').setAttribute('aria-pressed',false);if(listening==='mic'){listening=null;set(n,m,s)}}
+$('mic').onclick=async()=>{if(micStream)return stopMic();try{ctx();$('audio').pause();micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});micSrc=ac.createMediaStreamSource(micStream);micSrc.connect(an);listening='mic';$('mic').textContent='Stop the microphone';$('mic').setAttribute('aria-pressed',true);$('msg').textContent='Listening. Whistle or sing one steady note. Nothing is recorded or uploaded.'}catch(e){$('msg').textContent='The browser did not give access to a microphone. Allow it in the address bar, or play a song from your device.'}};
+$('song').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;stopMic();ctx();const a=$('audio');if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(f);a.hidden=false;if(!elSrc){elSrc=ac.createMediaElementSource(a);elSrc.connect(an);elSrc.connect(ac.destination);a.onplay=()=>{stopMic();ac.resume();listening='song'};a.onpause=a.onended=()=>{if(listening==='song'){listening=null;set(n,m,s)}};a.onerror=()=>{$('msg').textContent='This file could not be played. Try an MP3, M4A or WAV file.'}}a.play();$('msg').textContent='Playing from your device. The loudest pitch picks the figure.'};
+$('freq').oninput=e=>{const f=toF(+e.target.value),md=near(f);set(md.n,md.m,s,f)};
+$('n').oninput=$('m').oninput=()=>{let a=+$('n').value,b=+$('m').value;set(a,b,s)};
+$('sign').onclick=()=>set(n,m,-s);
+$('shake').onclick=()=>{for(let i=0;i<N;i++){px[i]=Math.random()*.9999;py[i]=Math.random()*.9999}};
+$('save').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`chladni-n${n}-m${m}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('link').onclick=async e=>{const u=`${location.origin}${location.pathname}?n=${n}&m=${m}&s=${s}`;history.replaceState(0,'',u);const b=e.currentTarget;try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch{b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Copy link to this figure',2000)};
+let last=null;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);last=1;push(e)};cv.onpointermove=e=>last&&push(e);cv.onpointerup=cv.onpointercancel=()=>last=null;
+function push(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,R=.075;for(let i=0;i<N;i++){const dx=px[i]-x,dy=py[i]-y,d=Math.hypot(dx,dy);if(d<R){const q=(R+Math.random()*.012)/(d||.01);px[i]=Math.min(.9999,Math.max(0,x+dx*q));py[i]=Math.min(.9999,Math.max(0,y+dy*q))}}}
+const FIG=[[1,2,-1],[1,2,1],[0,3,1],[1,3,-1],[2,3,-1],[0,4,1],[1,4,1],[2,4,-1],[3,4,1],[0,5,1],[2,5,-1],[3,5,-1],[3,5,1],[4,5,-1],[1,6,1],[2,6,1],[3,6,-1],[4,6,-1],[2,7,1],[3,7,-1],[5,7,-1],[5,7,1],[4,8,1],[3,9,-1],[6,9,1],[5,10,-1],[7,10,1],[8,11,-1]];
+const g=new Float32Array(G*G);for(const[a,b,c]of FIG){const B=document.createElement('button');B.dataset.k=[a,b,c].join();B.setAttribute('aria-label',`Figure n ${a}, m ${b}, ${c>0?'plus':'minus'}`);const C=document.createElement('canvas');C.width=C.height=G;field(g,a,b,c);const x=C.getContext('2d'),I=x.createImageData(G,G);for(let k=0;k<G*G;k++){const v=Math.max(0,1-Math.abs(g[k])/(.07+b*.008));I.data[k*4]=26+v*205;I.data[k*4+1]=32+v*150;I.data[k*4+2]=34+v*70;I.data[k*4+3]=255}x.putImageData(I,0,0);B.append(C);B.onclick=()=>{set(a,b,c);if(cv.getBoundingClientRect().bottom<80)cv.scrollIntoView({behavior:'smooth',block:'start'})};$('figs').append(B)}
+const Q=new URLSearchParams(location.search),qi=(k,d,lo,hi)=>{const v=parseInt(Q.get(k));return v>=lo&&v<=hi?v:d};
+set(qi('n',3,0,10),qi('m',5,1,11),qi('s',-1,-1,1)||-1);F.set(T);for(let i=0;i<45;i++)step();draw();requestAnimationFrame(tick);
+</script></body></html>
